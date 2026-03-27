@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <title>Mónica Munguía Ramírez · DevOps Bootcamp</title>
+  <style>
+    :root{
+      --bg: #0b0b12;
+      --panel: rgba(255,255,255,.06);
+      --panel2: rgba(255,255,255,.09);
+      --text: rgba(255,255,255,.90);
+      --muted: rgba(255,255,255,.70);
+      --muted2: rgba(255,255,255,.55);
+      --border: rgba(255,255,255,.12);
+      --shadow: 0 18px 55px rgba(0,0,0,.55);
+
+      --accent: #7C3AED;         /* violeta */
+      --accent2: #A78BFA;        /* violeta suave */
+      --ok: #22c55e;
+
+      --radius: 18px;
+      --radius2: 14px;
+      --max: 1080px;
+
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+
+    *{ box-sizing: border-box; }
+    html, body { height: 100%; }
+    body{
+      margin: 0;
+      font-family: var(--sans);
+      color: var(--text);
+      background:
+        radial-gradient(1200px 700px at 15% 10%, rgba(124,58,237,.22), transparent 60%),
+        radial-gradient(1000px 600px at 85% 20%, rgba(167,139,250,.14), transparent 55%),
+        radial-gradient(900px 700px at 50% 95%, rgba(124,58,237,.10), transparent 55%),
+        linear-gradient(180deg, #07070c 0%, #0b0b12 60%, #090915 100%);
+      overflow-x: hidden;
+    }
+
+    a{ color: inherit; text-decoration: none; }
+    a:hover{ text-decoration: underline; text-decoration-color: rgba(124,58,237,.7); }
+
+    .wrap{ max-width: var(--max); margin: 0 auto; padding: 28px 18px 40px; }
+
+    /* Top bar */
+    .topbar{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.04);
+      border-radius: 999px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 35px rgba(0,0,0,.35);
+      position: sticky;
+      top: 14px;
+      z-index: 50;
+    }
+    .brand{
+      display: flex; align-items: center; gap: 10px;
+      min-width: 0;
+    }
+    .dot{
+      width: 11px; height: 11px; border-radius: 999px;
+      background: var(--accent);
+      box-shadow:
+        0 0 0 5px rgba(124,58,237,.15),
+        0 0 24px rgba(124,58,237,.45);
+      flex: 0 0 auto;
+    }
+    .brand strong{
+      font-size: 14px;
+      letter-spacing: .2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand span{
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted2);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pill{
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(124,58,237,.35);
+      background: rgba(124,58,237,.12);
+      color: rgba(255,255,255,.88);
+      white-space: nowrap;
+    }
+    .nav{
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .nav a{
+      font-size: 12px;
+      color: var(--muted);
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+    .nav a:hover{
+      border-color: rgba(255,255,255,.10);
+      background: rgba(255,255,255,.05);
+      text-decoration: none;
+    }
+    .nav a.active{
+      color: rgba(255,255,255,.92);
+      border-color: rgba(124,58,237,.35);
+      background: rgba(124,58,237,.12);
+    }
+
+    /* Hero */
+    .hero{
+      margin-top: 18px;
+      padding: 28px 18px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background:
+        radial-gradient(850px 500px at 10% 20%, rgba(124,58,237,.18), transparent 55%),
+        radial-gradient(800px 420px at 90% 30%, rgba(167,139,250,.10), transparent 60%),
+        rgba(255,255,255,.03);
+      backdrop-filter: blur(10px);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+    }
+    .hero::after{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background:
+        linear-gradient(90deg, rgba(124,58,237,.0), rgba(124,58,237,.14), rgba(124,58,237,.0));
+      transform: translateX(-65%);
+      animation: sweep 10s ease-in-out infinite;
+      pointer-events: none;
+      opacity: .55;
+    }
+    @keyframes sweep{
+      0%{ transform: translateX(-65%); }
+      50%{ transform: translateX(65%); }
+      100%{ transform: translateX(-65%); }
+    }
+
+    .hero-grid{
+      display: grid;
+      grid-template-columns: 1.35fr .65fr;
+      gap: 18px;
+      align-items: start;
+      position: relative;
+      z-index: 1;
+    }
+    h1{
+      margin: 0 0 8px;
+      font-size: clamp(26px, 3.2vw, 38px);
+      letter-spacing: -0.6px;
+      line-height: 1.15;
+    }
+    .subtitle{
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 14.5px;
+      max-width: 68ch;
+    }
+
+    .cta-row{
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn{
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.05);
+      color: rgba(255,255,255,.9);
+      font-size: 13px;
+      cursor: pointer;
+      transition: transform .08s ease, background .2s ease, border-color .2s ease;
+      user-select: none;
+    }
+    .btn:hover{
+      background: rgba(255,255,255,.07);
+      border-color: rgba(255,255,255,.16);
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+    .btn.primary{
+      border-color: rgba(124,58,237,.45);
+      background: linear-gradient(180deg, rgba(124,58,237,.24), rgba(124,58,237,.12));
+      box-shadow: 0 12px 30px rgba(124,58,237,.16);
+    }
+    .btn.primary:hover{
+      border-color: rgba(124,58,237,.62);
+      background: linear-gradient(180deg, rgba(124,58,237,.30), rgba(124,58,237,.14));
+    }
+    .btn .kbd{
+      font-family: var(--mono);
+      font-size: 12px;
+      color: rgba(255,255,255,.75);
+      border: 1px solid rgba(255,255,255,.15);
+      background: rgba(0,0,0,.25);
+      padding: 2px 6px;
+      border-radius: 8px;
+    }
+
+    .sidecard{
+      border-radius: var(--radius2);
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.03);
+      padding: 14px;
+      box-shadow: 0 10px 28px rgba(0,0,0,.35);
+      position: sticky;
+      top: 88px;
+    }
+    .sidecard h3{
+      margin: 0 0 10px;
+      font-size: 13px;
+      letter-spacing: .2px;
+      color: rgba(255,255,255,.88);
+    }
+    .meta{
+      display: grid;
+      gap: 10px;
+    }
+    .meta-row{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+    }
+    .meta-row .k{
+      font-size: 12px;
+      color: var(--muted2);
+    }
+    .meta-row .v{
+      font-family: var(--mono);
+      font-size: 12px;
+      color: rgba(255,255,255,.85);
+      text-align: right;
+    }
+
+    /* Sections */
+    .section{
+      margin-top: 18px;
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.03);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 10px 30px rgba(0,0,0,.30);
+    }
+    .section h2{
+      margin: 0 0 10px;
+      font-size: 16px;
+      letter-spacing: .2px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .badge{
+      font-family: var(--mono);
+      font-size: 12px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(124,58,237,.35);
+      background: rgba(124,58,237,.12);
+      color: rgba(255,255,255,.86);
+    }
+    .section p{
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    /* Skills */
+    .chips{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .chip{
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      color: rgba(255,255,255,.86);
+      font-size: 13px;
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .chip .spark{
+      width: 9px; height: 9px; border-radius: 999px;
+      background: rgba(124,58,237,.90);
+      box-shadow: 0 0 0 4px rgba(124,58,237,.16);
+    }
+
+    /* Projects */
+    .grid{
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .card{
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      padding: 14px;
+      box-shadow: 0 12px 36px rgba(0,0,0,.35);
+      min-height: 150px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before{
+      content:"";
+      position:absolute;
+      inset:-1px;
+      background:
+        radial-gradient(420px 220px at 15% 20%, rgba(124,58,237,.18), transparent 55%),
+        radial-gradient(380px 220px at 85% 0%, rgba(167,139,250,.10), transparent 55%);
+      opacity: .6;
+      pointer-events: none;
+    }
+    .card > *{ position: relative; z-index: 1; }
+    .card h3{
+      margin: 0;
+      font-size: 14px;
+      letter-spacing: .2px;
+    }
+    .card p{
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    .card .tagrow{
+      margin-top: auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tag{
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.20);
+      color: rgba(255,255,255,.78);
+    }
+    .tag.accent{
+      border-color: rgba(124,58,237,.40);
+      background: rgba(124,58,237,.10);
+    }
+
+    /* Footer */
+    footer{
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      color: var(--muted2);
+      font-size: 12.5px;
+    }
+    .foot-left{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      min-width: 0;
+    }
+    .foot-left .mini{
+      width: 9px; height: 9px; border-radius: 999px;
+      background: rgba(124,58,237,.9);
+      box-shadow: 0 0 0 4px rgba(124,58,237,.14);
+    }
+    .foot-right{
+      font-family: var(--mono);
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+    }
+    .copy{
+      font-family: var(--mono);
+      color: rgba(255,255,255,.62);
+    }
+
+    /* Responsive */
+    @media (max-width: 920px){
+      .hero-grid{ grid-template-columns: 1fr; }
+      .sidecard{ position: relative; top: auto; }
+      .grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .topbar{ position: relative; top: auto; border-radius: var(--radius); }
+    }
+    @media (max-width: 560px){
+      .grid{ grid-template-columns: 1fr; }
+      .nav{ justify-content: flex-start; }
+      .meta-row{ flex-direction: column; align-items: flex-start; }
+      .meta-row .v{ text-align: left; }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce){
+      .hero::after{ animation: none; }
+      .btn{ transition: none; }
+      .btn:hover{ transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar" role="banner">
+      <div class="brand">
+        <span class="dot" aria-hidden="true"></span>
+        <div style="min-width:0">
+          <strong>Mónica Munguía Ramírez</strong>
+          <div style="height:2px"></div>
+          <span>
+            <span class="pill" title="Fecha actual">📅 <span id="dateText">2026-03-27</span></span>
+            <span class="pill" title="Perfil GitHub">GH <span id="ghUser">MoniKaMR25</span></span>
+          </span>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Navegación">
+        <a href="#sobre-mi" class="active">Sobre mí</a>
+        <a href="#skills">Skills</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#contacto">Footer</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-label="Presentación">
+        <div class="hero-grid">
+          <div>
+            <h1>DevOps Bootcamp · Portafolio personal</h1>
+            <p class="subtitle">
+              Hola, soy <strong>Mónica Munguía Ramírez</strong>. Soy Analista de Datos y arranco este bootcamp porque quiero
+              adentrarme más al mundo de DevOps, no solo Dev y poderme dedicar un buen tiempo a esto. Me gusta conocer gente.
+              Vamos por este certificado.
+            </p>
+
+            <div class="cta-row">
+              <a class="btn primary" href="#skills" aria-label="Ir a Skills">
+                <span>Explorar skills</span>
+                <span class="kbd">S</span>
+              </a>
+              <a class="btn" href="#proyectos" aria-label="Ir a Proyectos">
+                <span>Ver proyectos</span>
+                <span class="kbd">P</span>
+              </a>
+              <button class="btn" id="copyGit" type="button" aria-label="Copiar enlace de GitHub">
+                <span>Copiar GitHub</span>
+                <span class="kbd">C</span>
+              </button>
+            </div>
+          </div>
+
+          <aside class="sidecard" aria-label="Datos rápidos">
+            <h3>Datos rápidos</h3>
+            <div class="meta">
+              <div class="meta-row">
+                <div class="k">Rol actual</div>
+                <div class="v">Analista de Datos</div>
+              </div>
+              <div class="meta-row">
+                <div class="k">Objetivo</div>
+                <div class="v">DevOps · Certificación</div>
+              </div>
+              <div class="meta-row">
+                <div class="k">Foco</div>
+                <div class="v">Linux · Docker · CI/CD</div>
+              </div>
+              <div class="meta-row">
+                <div class="k">Stack (próximo)</div>
+                <div class="v">K8s · Terraform</div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="sobre-mi" class="section" aria-label="Sobre mí">
+        <h2>Sobre mí <span class="badge">ABOUT</span></h2>
+        <p>
+          Soy <strong>Mónica Munguía Ramírez</strong> y estoy aprendiendo DevOps.
+          Vengo del mundo de datos (Analista de Datos) y comienzo este bootcamp con la meta de fortalecer
+          mis bases de infraestructura, automatización y entrega continua. También disfruto conocer gente
+          y colaborar en proyectos.
+        </p>
+      </section>
+
+      <section id="skills" class="section" aria-label="Skills que voy a aprender">
+        <h2>Skills que voy a aprender <span class="badge">SKILLS</span></h2>
+        <p>
+          Estas son algunas de las tecnologías que voy a dominar durante el bootcamp (y más):
+        </p>
+
+        <div class="chips" role="list" aria-label="Lista de skills">
+          <div class="chip" role="listitem"><span class="spark" aria-hidden="true"></span>Linux</div>
+          <div class="chip" role="listitem"><span class="spark" aria-hidden="true"></span>Docker</div>
+          <div class="chip" role="listitem"><span class="spark" aria-hidden="true"></span>CI/CD</div>
+          <div class="chip" role="listitem"><span class="spark" aria-hidden="true"></span>Kubernetes (K8s)</div>
+          <div class="chip" role="listitem"><span class="spark" aria-hidden="true"></span>Terraform</div>
+          <div class="chip" role="listitem"><span class="spark" aria-hidden="true"></span>…todo esto y más</div>
+        </div>
+      </section>
+
+      <section id="proyectos" class="section" aria-label="Proyectos">
+        <h2>Proyectos <span class="badge">PROJECTS</span></h2>
+        <p>
+          Aquí van 3 proyectos (por ahora con placeholders). La idea es ir reemplazándolos con entregables reales del bootcamp.
+        </p>
+
+        <div class="grid" role="list" aria-label="Tarjetas de proyectos">
+          <article class="card" role="listitem">
+            <h3>Proyecto 1 · Placeholder</h3>
+            <p>
+              Descripción breve del proyecto. (Ej.: pipeline CI/CD con tests + build + deploy).
+            </p>
+            <div class="tagrow" aria-label="Etiquetas">
+              <span class="tag accent">CI/CD</span>
+              <span class="tag">GitHub Actions</span>
+              <span class="tag">Docs</span>
+            </div>
+          </article>
+
+          <article class="card" role="listitem">
+            <h3>Proyecto 2 · Placeholder</h3>
+            <p>
+              Descripción breve del proyecto. (Ej.: contenedorización con Docker y buenas prácticas).
+            </p>
+            <div class="tagrow" aria-label="Etiquetas">
+              <span class="tag accent">Docker</span>
+              <span class="tag">Linux</span>
+              <span class="tag">Automation</span>
+            </div>
+          </article>
+
+          <article class="card" role="listitem">
+            <h3>Proyecto 3 · Placeholder</h3>
+            <p>
+              Descripción breve del proyecto. (Ej.: infraestructura como código con Terraform + despliegue).
+            </p>
+            <div class="tagrow" aria-label="Etiquetas">
+              <span class="tag accent">Terraform</span>
+              <span class="tag">K8s</span>
+              <span class="tag">Cloud</span>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer id="contacto" role="contentinfo">
+      <div class="foot-left">
+        <span class="mini" aria-hidden="true"></span>
+        <span>Hecho para mi ruta DevOps · Diseño oscuro con acento violeta</span>
+        <span class="copy">·</span>
+        <span class="copy" id="yearText">2026</span>
+      </div>
+
+      <div class="foot-right">
+        <span>GitHub:</span>
+        <a id="ghLink" href="https://github.com/MoniKaMR25" target="_blank" rel="noreferrer">github.com/MoniKaMR25</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function(){
+      const CURRENT_DATE = "2026-03-27";
+      const GH_USER = "MoniKaMR25";
+
+      // Render date + year
+      const dateEl = document.getElementById("dateText");
+      if (dateEl) dateEl.textContent = CURRENT_DATE;
+
+      const yearEl = document.getElementById("yearText");
+      if (yearEl) yearEl.textContent = (CURRENT_DATE.split("-")[0] || "2026");
+
+      // Render GitHub user + link
+      const userEl = document.getElementById("ghUser");
+      if (userEl) userEl.textContent = GH_USER;
+
+      const ghLink = document.getElementById("ghLink");
+      if (ghLink){
+        ghLink.href = "https://github.com/" + GH_USER;
+        ghLink.textContent = "github.com/" + GH_USER;
+      }
+
+      // Active nav on scroll
+      const navLinks = Array.from(document.querySelectorAll(".nav a"));
+      const sections = navLinks
+        .map(a => document.querySelector(a.getAttribute("href")))
+        .filter(Boolean);
+
+      const setActive = (id) => {
+        navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + id));
+      };
+
+      const obs = new IntersectionObserver((entries) => {
+        const visible = entries
+          .filter(e => e.isIntersecting)
+          .sort((a,b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible && visible.target && visible.target.id) setActive(visible.target.id);
+      }, { rootMargin: "-30% 0px -60% 0px", threshold: [0.08, 0.15, 0.25] });
+
+      sections.forEach(s => obs.observe(s));
+
+      // Keyboard shortcuts
+      window.addEventListener("keydown", (e) => {
+        // Ignore when typing in inputs (none now, but future-proof)
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
+        if (tag === "input" || tag === "textarea" || e.isComposing) return;
+
+        const k = (e.key || "").toLowerCase();
+        if (k === "s") location.hash = "#skills";
+        if (k === "p") location.hash = "#proyectos";
+        if (k === "c") copyGitHub();
+      });
+
+      // Copy GitHub link
+      const copyBtn = document.getElementById("copyGit");
+      async function copyGitHub(){
+        const text = "https://github.com/" + GH_USER;
+        try{
+          await navigator.clipboard.writeText(text);
+          toast("Copiado: " + text);
+        }catch(err){
+          // Fallback
+          const tmp = document.createElement("textarea");
+          tmp.value = text;
+          tmp.style.position = "fixed";
+          tmp.style.left = "-9999px";
+          document.body.appendChild(tmp);
+          tmp.select();
+          document.execCommand("copy");
+          document.body.removeChild(tmp);
+          toast("Copiado: " + text);
+        }
+      }
+      if (copyBtn) copyBtn.addEventListener("click", copyGitHub);
+
+      // Minimal toast
+      let toastEl = null, toastTimer = null;
+      function toast(msg){
+        if (!toastEl){
+          toastEl = document.createElement("div");
+          toastEl.setAttribute("role","status");
+          toastEl.style.position = "fixed";
+          toastEl.style.left = "50%";
+          toastEl.style.bottom = "18px";
+          toastEl.style.transform = "translateX(-50%)";
+          toastEl.style.padding = "10px 12px";
+          toastEl.style.borderRadius = "12px";
+          toastEl.style.border = "1px solid rgba(255,255,255,.14)";
+          toastEl.style.background = "rgba(0,0,0,.55)";
+          toastEl.style.backdropFilter = "blur(10px)";
+          toastEl.style.color = "rgba(255,255,255,.9)";
+          toastEl.style.fontSize = "13px";
+          toastEl.style.boxShadow = "0 18px 45px rgba(0,0,0,.55)";
+          toastEl.style.zIndex = "999";
+          toastEl.style.maxWidth = "min(720px, calc(100vw - 24px))";
+          toastEl.style.textAlign = "center";
+          document.body.appendChild(toastEl);
+        }
+        toastEl.textContent = msg;
+        toastEl.style.opacity = "1";
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { if (toastEl) toastEl.style.opacity = "0"; }, 1600);
+      }
+    })();
+  </script>
+</body>
+</html>
